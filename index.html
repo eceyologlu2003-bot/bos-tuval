@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boş Tuval · AI-native sayfa</title>
+  <meta name="description" content="Boş bir tuvalle başla; ne istediğini söyle, yapay zekâ kutuyu yapsın. Kutular sana göre şekillensin.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="screen" hidden>
+    <form id="loginForm" class="card login-card" autocomplete="off">
+      <div class="logo" aria-hidden="true">▢</div>
+      <h1>Boş Tuval</h1>
+      <p class="muted">Sayfa bomboş başlar. Ne istediğini söylersin, kutular birer birer eklenir.</p>
+      <label for="username">Kullanıcı adı</label>
+      <input id="username" name="username" type="text" placeholder="örn. ece" maxlength="24" required autofocus>
+      <p id="loginError" class="error" role="alert" hidden></p>
+      <button type="submit" class="btn primary">Giriş yap</button>
+      <p class="tiny muted">Tuvalin bu tarayıcıda, kullanıcı adına özel saklanır.</p>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <header class="top">
+      <div class="brand"><span class="logo-sm" aria-hidden="true">▢</span> Boş Tuval</div>
+      <div class="top-right">
+        <span id="whoami" class="muted"></span>
+        <span id="modeBadge" class="badge" title="Yapay zekâ modu"></span>
+        <button id="settingsBtn" class="btn ghost" type="button">Ayarlar</button>
+        <button id="logoutBtn" class="btn ghost" type="button">Çıkış</button>
+      </div>
+    </header>
+
+    <div id="canvasWrap">
+      <div id="empty" class="empty">
+        <div class="empty-title">Tuvalin bomboş</div>
+        <p>Aşağıya ne görmek istediğini yaz ya da mikrofona söyle.</p>
+        <p class="examples">
+          <button type="button" class="chip" data-example="Final sınavıma geri sayım koy, 15 Ocak 2027 saat 09:00">Final sınavıma geri sayım</button>
+          <button type="button" class="chip" data-example="Bugünkü yapılacaklarım: ödev yap, spor, market">Bugünkü yapılacaklarım</button>
+          <button type="button" class="chip" data-example="İstanbul hava durumu">İstanbul hava durumu</button>
+        </p>
+      </div>
+      <div id="canvas" aria-label="Tuval"></div>
+    </div>
+
+    <aside id="preview" class="card preview" hidden aria-live="polite">
+      <div class="preview-head"><span id="previewTag" class="tag">Önizleme</span></div>
+      <div id="previewBox" class="box preview-box"></div>
+      <p class="preview-q">Saklayayım mı?</p>
+      <div class="preview-actions">
+        <button id="previewNo" type="button" class="btn">Hayır</button>
+        <button id="previewYes" type="button" class="btn primary">Evet, sakla</button>
+      </div>
+    </aside>
+
+    <form id="intentForm" class="intent" autocomplete="off">
+      <div id="targetChip" class="target-chip" hidden>
+        <span id="targetText"></span>
+        <button id="targetClear" type="button" aria-label="Seçimi kaldır">✕</button>
+      </div>
+      <div class="intent-row">
+        <input id="intentInput" type="text" maxlength="500" placeholder="Ne görmek istiyorsun? örn. “Tokyo saati”" aria-label="İstek">
+        <button id="micBtn" class="btn icon" type="button" aria-label="Sesle söyle" hidden>🎤</button>
+        <button id="sendBtn" class="btn primary" type="submit">Ekle</button>
+      </div>
+    </form>
+
+    <dialog id="settings" class="card">
+      <form method="dialog" id="settingsForm">
+        <h2>Ayarlar</h2>
+        <p class="muted">Gemini API anahtarını girersen istekler yapay zekâ ile çözülür. Anahtar yalnızca bu tarayıcıda (localStorage) tutulur, hiçbir yere gönderilmez; sadece Google'a istek atarken kullanılır.</p>
+        <label for="apiKey">Gemini API anahtarı</label>
+        <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off">
+        <p class="tiny muted">Anahtarın yoksa çevrimdışı mod çalışır: temel Türkçe/İngilizce kalıpları tanır.</p>
+        <div class="preview-actions">
+          <button type="button" id="keyClear" class="btn">Anahtarı sil</button>
+          <button type="button" id="settingsClose" class="btn">Kapat</button>
+          <button type="submit" id="keySave" class="btn primary">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

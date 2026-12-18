@@ -1,0 +1,32 @@
+{
+  "now": "2026-12-18T12:00:00",
+  "cases": [
+    { "intent": "Final sınavıma geri sayım koy, 15 Ocak 2027 saat 09:00", "expect": { "type": "countdown", "target": "2027-01-15T09:00" } },
+    { "intent": "Bugünkü yapılacaklarım: ödev yap, spor, market", "expect": { "type": "todo", "itemCount": 3 } },
+    { "intent": "İstanbul hava durumu", "expect": { "type": "weather", "city": "İstanbul" } },
+    { "intent": "Tokyo saati", "expect": { "type": "clock", "timezone": "Asia/Tokyo" } },
+    { "intent": "Haftalık çalışma saatlerim grafiği: 2, 3, 5, 4, 6", "expect": { "type": "chart", "valueCount": 5 } },
+    { "intent": "https://github.com bağlantısı ekle", "expect": { "type": "link", "url": "https://github.com" } },
+    { "intent": "Not: Cuma günü projeyi teslim et", "expect": { "type": "note" } },
+    { "intent": "New York time clock", "expect": { "type": "clock", "timezone": "America/New_York" } },
+    { "intent": "Ankara weather", "expect": { "type": "weather", "city": "Ankara" } },
+    { "intent": "Yılbaşına geri sayım 1 Ocak 2027", "expect": { "type": "countdown", "target": "2027-01-01T09:00" } }
+  ],
+  "refine": [
+    {
+      "current": { "type": "countdown", "title": "Final", "target": "2027-01-15T09:00", "w": 2, "h": 1 },
+      "intent": "geri sayıma ilerleme çubuğu ekle",
+      "expect": { "type": "countdown", "progress": true }
+    },
+    {
+      "current": { "type": "todo", "title": "Yapılacaklar", "items": [{ "text": "ödev", "done": false }], "w": 2, "h": 2 },
+      "intent": "listeye ekle: spor, market",
+      "expect": { "type": "todo", "itemCount": 3 }
+    },
+    {
+      "current": { "type": "clock", "title": "Saat", "timezone": "Europe/Istanbul", "w": 1, "h": 1 },
+      "intent": "bunu büyüt",
+      "expect": { "type": "clock", "w": 2, "h": 2 }
+    }
+  ]
+}
