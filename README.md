@@ -6,8 +6,8 @@ Sayfa **bomboş** açılır. Ne istediğini yazarsın (ya da söylersin), yapay 
 
 | | |
 |---|---|
-| **Canlı link** | `BURAYA_CANLI_LINK` |
-| **Demo videosu (YouTube, liste dışı)** | `BURAYA_VIDEO_LINKI` |
+| **Canlı link** | https://eceyologlu2003-bot.github.io/bos-tuval/ |
+| **Demo videosu (YouTube, liste dışı)** | https://youtu.be/rg9sdUwCtL0 |
 | **Öğrenci** | Ece Yoloğlu · 241478071 |
 
 ## Ekran görüntüleri
@@ -115,7 +115,7 @@ npm i && npx playwright install chromium && npm run e2e   # tarayıcıda uçtan 
 - **Uçtan uca (Playwright):** giriş → boş tuval → 6 kutu → "Hayır" → iyileştir → taşı → boyutlandır → sil → yenile → başka kullanıcı → bozuk depolama. Ekran görüntüleri `docs/` altına bu testten çıkar.
 
 **Sonuçlar:** birim testleri **46/46 geçti**, uçtan uca **17/17 adım geçti**.
-Canlı Gemini sonucu: `BURAYA_CANLI_TEST_SONUCU` *(LIVE=1 ile çalıştırınca yaz)*.
+Canlı Gemini sonucu: Canlı Gemini testi çalıştırılmadı; yukarıdaki sonuçlar çevrimdışı çözücü ve sahte servis ile alındı. *(LIVE=1 ile çalıştırınca yaz)*.
 
 > Not: ekran görüntüsü *karşılaştırma* testi (`toHaveScreenshot`) yapılmadı; saat ve geri sayım sürekli değiştiği için piksel karşılaştırması kararsız olurdu. Ekran görüntüleri belge amaçlıdır.
 
